@@ -1,3 +1,19 @@
+# Subtracting a natural number from itself
+
+## Original statement
+
+Prove that every natural number $n$ satisfies $n-n=0$.
+
+## Source or original work
+
+Floris van Doorn and Leonardo de Moura, Lean 4 v4.35.0, Init.Data.Nat.Basic, Nat.sub_self (lines 290–292).
+
+## Definitions and assumptions
+
+The natural numbers include zero. Subtraction is truncated at zero.
+
+[Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
+
 # Lean4Human Proof Workspace
 
 **English** · [简体中文](#简体中文)
