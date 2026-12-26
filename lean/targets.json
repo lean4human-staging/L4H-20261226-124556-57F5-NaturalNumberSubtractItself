@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "68dfe7462eb28164b79e8d28b231fc7be297d5229b78131643d075473f44655d",
-      "source": {
-        "revision": "9779c1291bc5d15908fd5886467a25a7730bf8ca",
-        "path": "README.md",
-        "sha256": "828b85cdf9417bf75dcbeba474e7300f0a74fd968880705c96a9c4f3a7e76ae2",
-        "authors": [
-          "Floris van Doorn",
-          "Leonardo de Moura"
-        ],
-        "locator": "Lean 4 v4.35.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, src/Init/Data/Nat/Basic.lean, lines 287–292.",
-        "prior_credit": "The Lean standard library contains this theorem and its inductive proof. The module credits Floris van Doorn and Leonardo de Moura. This is an exercise reproducing their argument."
-      },
       "reading": {
         "en": {
           "statement": "Prove that every natural number $n$ satisfies $n-n=0$.",
@@ -36,7 +23,44 @@
           "title": "自然数减去自身等于零",
           "value": "每次从减法两端各去掉一个后继。用归纳证明说明两端相等时为何总得到零，并核对零这一初始情形。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "For n equal to zero, subtraction by zero leaves zero. For n equal to one, cancelling the two successors reduces the difference to zero minus zero. There is no upper bound.",
+        "correspondence": {
+          "conclusion": "For every such n, subtracting n from itself gives the natural number zero.",
+          "correspondence": "The English word every and the Chinese 任意 both correspond to the single universal binder in the target. The two occurrences of n in n - n refer to that binder. The result equals zero in both languages and in Lean.",
+          "definitions": "Nat includes zero. Subtracting a successor applies the predecessor function once more, and the predecessor of zero is zero. This gives subtraction truncated at zero.",
+          "hypotheses": "The only input is an arbitrary natural number n. It may be zero. The two operands coincide because they are occurrences of the same variable.",
+          "reviewer": "site-review-OsYkOZ2qAKNrJL54jlMnl53f-n_vlKBKpTG8-y81PZw",
+          "scope": "The exercise asks for exactly Nat.sub_self, proved at lines 290–292 of Init.Data.Nat.Basic. The two-variable identity Nat.succ_sub_succ at lines 287–288 supplies the induction step.",
+          "source_statement": "Prove that every natural number $n$ satisfies $n-n=0$."
+        },
+        "dependencies": "Target.lean imports Mathlib and defines wishpool_target_prop by universal quantification, natural number subtraction and equality. The library proof uses Nat.sub_zero and Nat.succ_sub_succ. No lemma is assumed as a premise of the proposition.",
+        "domains": "The variable n ranges over all natural numbers. Both operands and the result of subtraction have type Nat, as does the zero on the right.",
+        "evidence": {
+          "audit_sha256": "8189c00050667dfb2393a061a2a6cc766972b91c4804d0c201561e3a066479c9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d46577d1f7f0860991f272482feaef854edd892056e68c49437e99935e8755c6"
+        },
+        "nonvacuity": "Zero and every successor are valid inputs. For example, three minus three reduces successively to two minus two, one minus one and zero minus zero.",
+        "preparer": "site-publication-9779c1291bc5d15908fd5886467a25a7730bf8ca",
+        "reviewer": "site-review-OsYkOZ2qAKNrJL54jlMnl53f-n_vlKBKpTG8-y81PZw",
+        "source_sha256": "828b85cdf9417bf75dcbeba474e7300f0a74fd968880705c96a9c4f3a7e76ae2",
+        "target_digest": "68dfe7462eb28164b79e8d28b231fc7be297d5229b78131643d075473f44655d"
+      },
+      "source": {
+        "authors": [
+          "Floris van Doorn",
+          "Leonardo de Moura"
+        ],
+        "locator": "Lean 4 v4.35.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, src/Init/Data/Nat/Basic.lean, lines 287–292.",
+        "path": "README.md",
+        "prior_credit": "The Lean standard library contains this theorem and its inductive proof. The module credits Floris van Doorn and Leonardo de Moura. This is an exercise reproducing their argument.",
+        "revision": "9779c1291bc5d15908fd5886467a25a7730bf8ca",
+        "sha256": "828b85cdf9417bf75dcbeba474e7300f0a74fd968880705c96a9c4f3a7e76ae2"
+      },
+      "state": "ready",
+      "target_digest": "68dfe7462eb28164b79e8d28b231fc7be297d5229b78131643d075473f44655d"
     }
   }
 }

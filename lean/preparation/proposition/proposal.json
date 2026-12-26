@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Prove that every natural number $n$ satisfies $n-n=0$.",
+      "id": "nat-sub-self",
+      "lean_fragment": "∀ n : Nat, n - n = 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-9779c1291bc5d15908fd5886467a25a7730bf8ca",
+  "reading": {
+    "en": {
+      "contribution": "This exercise reproduces the library proof by induction. Removing one successor from both inputs preserves the difference, so each positive case reduces to the preceding case.",
+      "credit": "Lean 4 v4.35.0 proves this identity in Nat.sub_self. The source module Init.Data.Nat.Basic credits Floris van Doorn and Leonardo de Moura.",
+      "motivation": "Taking three objects from a group of three leaves none. How does the same argument work for a group of any size, even an empty one?",
+      "statement": "Prove that every natural number $n$ satisfies $n-n=0$.",
+      "title": "Subtracting a natural number from itself"
+    },
+    "zh": {
+      "contribution": "本练习复现标准库的归纳证明。被减数和减数同时减一，差保持不变，因此每个正数的情形都能归结为前一个自然数的情形。",
+      "credit": "Lean 4 v4.35.0 中的 Nat.sub_self 已证明这个等式。源模块 Init.Data.Nat.Basic 署名为 Floris van Doorn 和 Leonardo de Moura。",
+      "motivation": "从三件物品中取走三件，一件也不剩。为什么无论起初有多少件，甚至一件也没有，这个结论都成立？",
+      "statement": "证明任意自然数 $n$ 都满足 $n-n=0$。",
+      "title": "自然数减去自身等于零"
+    }
+  },
+  "repository": "lean4human-staging/L4H-20261226-124556-57F5-NaturalNumberSubtractItself",
+  "review_scope": {
+    "boundary_cases": "For n equal to zero, subtraction by zero leaves zero. For n equal to one, cancelling the two successors reduces the difference to zero minus zero. There is no upper bound.",
+    "correspondence": {
+      "conclusion": "For every such n, subtracting n from itself gives the natural number zero.",
+      "correspondence": "The English word every and the Chinese 任意 both correspond to the single universal binder in the target. The two occurrences of n in n - n refer to that binder. The result equals zero in both languages and in Lean.",
+      "definitions": "Nat includes zero. Subtracting a successor applies the predecessor function once more, and the predecessor of zero is zero. This gives subtraction truncated at zero.",
+      "hypotheses": "The only input is an arbitrary natural number n. It may be zero. The two operands coincide because they are occurrences of the same variable.",
+      "reviewer": "site-review-OsYkOZ2qAKNrJL54jlMnl53f-n_vlKBKpTG8-y81PZw",
+      "scope": "The exercise asks for exactly Nat.sub_self, proved at lines 290–292 of Init.Data.Nat.Basic. The two-variable identity Nat.succ_sub_succ at lines 287–288 supplies the induction step.",
+      "source_statement": "Prove that every natural number $n$ satisfies $n-n=0$."
+    },
+    "dependencies": "Target.lean imports Mathlib and defines wishpool_target_prop by universal quantification, natural number subtraction and equality. The library proof uses Nat.sub_zero and Nat.succ_sub_succ. No lemma is assumed as a premise of the proposition.",
+    "domains": "The variable n ranges over all natural numbers. Both operands and the result of subtraction have type Nat, as does the zero on the right.",
+    "nonvacuity": "Zero and every successor are valid inputs. For example, three minus three reduces successively to two minus two, one minus one and zero minus zero.",
+    "preparer": "site-publication-9779c1291bc5d15908fd5886467a25a7730bf8ca",
+    "reviewer": "site-review-OsYkOZ2qAKNrJL54jlMnl53f-n_vlKBKpTG8-y81PZw",
+    "source_sha256": "828b85cdf9417bf75dcbeba474e7300f0a74fd968880705c96a9c4f3a7e76ae2",
+    "target_digest": "68dfe7462eb28164b79e8d28b231fc7be297d5229b78131643d075473f44655d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Floris van Doorn",
+      "Leonardo de Moura"
+    ],
+    "locator": "Lean 4 v4.35.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, src/Init/Data/Nat/Basic.lean, lines 287–292.",
+    "path": "README.md",
+    "prior_credit": "The Lean standard library contains this theorem and its inductive proof. The module credits Floris van Doorn and Leonardo de Moura. This is an exercise reproducing their argument.",
+    "revision": "9779c1291bc5d15908fd5886467a25a7730bf8ca",
+    "sha256": "828b85cdf9417bf75dcbeba474e7300f0a74fd968880705c96a9c4f3a7e76ae2"
+  },
+  "source_digest": "828b85cdf9417bf75dcbeba474e7300f0a74fd968880705c96a9c4f3a7e76ae2",
+  "sources": {
+    "README.md": {
+      "sha256": "828b85cdf9417bf75dcbeba474e7300f0a74fd968880705c96a9c4f3a7e76ae2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : Nat, n - n = 0\n",
+    "state": "preparing",
+    "target_digest": "68dfe7462eb28164b79e8d28b231fc7be297d5229b78131643d075473f44655d"
+  },
+  "target_id": "proposition"
+}

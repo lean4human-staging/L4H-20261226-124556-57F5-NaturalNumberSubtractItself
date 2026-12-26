@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The source handles zero at line 291 by Nat.sub_zero. For n equal to one, the step at line 292 removes both successors and invokes that base case.",
+      "clause": "nat-sub-self",
+      "conclusion": "The target asserts n - n = 0 with subtraction and equality on Nat. This is the exact conclusion of the cited theorem and both statements.",
+      "definitions": "Nat.sub recurses on the subtrahend. Subtracting zero returns the first input. Each successor applies Nat.pred, which fixes zero. This matches the stated truncation convention.",
+      "dependencies": "Line 268 proves Nat.sub_zero by reflexivity. Lines 287–288 obtain Nat.succ_sub_succ from Nat.succ_sub_succ_eq_sub. Applying this with both arguments equal to n reduces the successor case to n - n = 0, which follows by recursion on the smaller input.",
+      "hypotheses": "The target has no positivity or order premise. Using n twice enforces identical operands for every input without an extra equality assumption.",
+      "nonvacuity": "Every natural number supplies an instance. The input two yields two minus two, then one minus one and finally zero minus zero. No antecedent can exclude these cases.",
+      "quantifiers": "The binder ∀ (n : Nat) in Nat.sub_self has exactly the range of ∀ n : Nat in the target. Both language versions quantify over every natural number.",
+      "scope_and_credit": "Lean 4 v4.35.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, src/Init/Data/Nat/Basic.lean lines 290–292 supplies the complete proof. Line 4 credits Floris van Doorn and Leonardo de Moura as module authors. The single written-proof reference, written-result registration and proved-in-source classification accurately identify a known result.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d46577d1f7f0860991f272482feaef854edd892056e68c49437e99935e8755c6",
+  "repository": "lean4human-staging/L4H-20261226-124556-57F5-NaturalNumberSubtractItself",
+  "reviewer_operation": "site-review-OsYkOZ2qAKNrJL54jlMnl53f-n_vlKBKpTG8-y81PZw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original statement asks for one universal equality. The single clause covers the entire natural number domain, both occurrences of the same input, the truncated subtraction operation and the zero result. The English and Chinese assumptions include zero. The published proof covers zero directly and every successor by reducing to the predecessor. These cases exhaust Nat and leave no additional hypothesis or subquestion.",
+  "source_digest": "828b85cdf9417bf75dcbeba474e7300f0a74fd968880705c96a9c4f3a7e76ae2",
+  "target_id": "proposition"
+}
