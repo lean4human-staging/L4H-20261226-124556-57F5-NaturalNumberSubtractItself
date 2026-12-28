@@ -54,9 +54,12 @@ The first equality is the successor cancellation rule
 \end{proof}
 
 \section{Example and scope}
-For instance, $3-3=0$ and $3-4=0$. Only the latter calculation
-requires truncation of a negative integer difference.
-The receipt covers Theorem~\ref{thm:main} alone. The example and the following consequence are explanatory prose outside the verified statement.
+Start with three counters. Remove two and one remains ($3-2=1$).
+Remove all three and none remain ($3-3=0$). A fourth removal
+cannot reduce zero further ($3-4=0$). Only the last case differs
+from integer subtraction, where the result would be $-1$.
+The Lean receipt covers only Theorem~\ref{thm:main}.
+The examples and the consequence below are informal.
 
 \paragraph{Extra subtraction.}
 For any natural numbers $n$ and $k$, subtracting $n+k$ from $n$ gives zero.
@@ -72,8 +75,10 @@ retain their original attribution. This note changes no proof or credit.
 
 \smallskip
 \noindent\small\textbf{Sandbox test only.}
-Synthetic label for testing the displayed creator order. No human contributor is represented by this label. The Lean4Human test workflow compared the frozen target, original induction and receipt. It exercised the project metadata field, without asserting independent review. Codex (GPT-6) used Lean4Human agent skills 1132eb0 to check the staged proof against its cited source and draft test revision C. No human authorship, approval or independent peer review is claimed.
+Sandbox Fixture is a test label and represents no person. The Lean4Human test workflow matched the proof to its source and receipt and checked the creator order. Codex (GPT-6) used Lean4Human agent skills 01446c1 to draft revision D and check the three examples. No human authorship, authorization or peer review is claimed.
+GitHub submitter: \texttt{loning}.
 The original test explanation is intended for
 \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
 This fixture is excluded from production publication.
 \end{document}
+% Lean4Human-Zenodo-v1 {"title":"Why natural subtraction cancels equal inputs (Sandbox test)","abstract":"Synthetic Lean4Human staging test. Subtracting a natural number from itself gives zero. Cancelling one successor on each side reduces the proof to the preceding natural number.","authors":[{"given":"Sandbox","family":"Fixture","contribution":"Sandbox Fixture is a test label and represents no person."}],"project_contribution":"The Lean4Human test workflow matched the proof to its source and receipt and checked the creator order.","ai_use":"Codex (GPT-6) used Lean4Human agent skills 01446c1 to draft revision D and check the three examples. No human authorship, authorization or peer review is claimed."}
