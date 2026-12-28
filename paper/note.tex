@@ -1,0 +1,74 @@
+% Mathesis LaTeX template for research papers and short notes.
+% Shared typography: A4, 11pt, one column, 1in margins, Latin Modern,
+% and a common counter for mathematical environments.
+% Replace the upper-case placeholders and adapt the sections to the argument.
+% There is no required page count, section count or coverage table.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Why natural subtraction cancels equal inputs (Sandbox test)},pdfauthor={Sandbox Fixture; The Omega Institute},pdfsubject={Synthetic staging test; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Why natural subtraction cancels equal inputs (Sandbox test)}
+\author{Sandbox Fixture\\\small Synthetic creator label
+\and The Omega Institute\\\small A project of ChronoAI Pte. Ltd., Singapore}
+\date{Lean4Human staging test}
+\begin{document}
+\maketitle
+\begin{abstract}
+Synthetic Lean4Human staging test. Subtracting a natural number from itself gives zero. Cancelling one successor on each side reduces the proof to the preceding natural number.
+\end{abstract}
+
+\section{A cancellation rule}
+Take $\mathbb N=\{0,1,2,\ldots\}$ with subtraction truncated at zero.
+The identity below is a reproduction of
+\href{https://github.com/leanprover/lean4/blob/eb6cafb7290e8bd5f2937522d8d804f58f02bafc/src/Init/Data/Nat/Basic.lean\#L287-L292}{Lean 4.35.0, \texttt{Init.Data.Nat.Basic}, lines 287--292}.
+The source credits its original authors and provides the Apache 2.0 license.
+We claim no new result.
+
+\begin{theorem}\label{thm:main}
+For every $n\in\mathbb N$, $n-n=0$.
+\end{theorem}
+\begin{proof}
+For zero, removing nothing leaves zero.
+Suppose that removing $n$ units from $n$ leaves zero.
+From $n+1$ units remove one, then the remaining $n$. This gives
+\[
+ (n+1)-(n+1)=n-n=0.
+\]
+The first equality is the successor cancellation rule
+\texttt{Nat.succ\_sub\_succ}. The second follows by induction.
+\end{proof}
+
+\section{Example and scope}
+For instance, $3-3=0$ and $3-4=0$. Only the latter calculation
+requires truncation of a negative integer difference.
+We compare the calculation with the accepted formal proof.
+
+The original
+\href{https://github.com/lean4human-staging/L4H-20261226-124556-57F5-NaturalNumberSubtractItself/blob/e9eb1e585486fb2377c078e74f679a05ba297c26/lean/targets/proposition/Target.lean}{target},
+\href{https://github.com/lean4human-staging/L4H-20261226-124556-57F5-NaturalNumberSubtractItself/blob/22d97b792fd6994afb92f66716f3d2557d026169/lean/proofs/proposition/Solution.lean}{solution} and
+\href{https://github.com/lean4human-staging/L4H-20261226-124556-57F5-NaturalNumberSubtractItself/actions/runs/51952903525}{verification receipt}
+retain their original attribution. This note changes no proof or credit.
+
+\smallskip
+\noindent\small\textbf{Sandbox test only.}
+Synthetic label for testing the displayed creator order. No human contributor is represented by this label. The Lean4Human test workflow compared the frozen target, original induction and receipt. It exercised the project metadata field, without asserting independent review. Codex (GPT-6) used Lean4Human agent skills 1132eb0 to check the staged proof against its cited source and draft test revision A. No human authorship, approval or independent peer review is claimed.
+The original test explanation is intended for
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+This fixture is excluded from production publication.
+\end{document}
+% Lean4Human-Zenodo-v1 {"title":"Why natural subtraction cancels equal inputs (Sandbox test)","abstract":"Synthetic Lean4Human staging test. Subtracting a natural number from itself gives zero. Cancelling one successor on each side reduces the proof to the preceding natural number.","authors":[{"given":"Sandbox","family":"Fixture","contribution":"Synthetic label for testing the displayed creator order. No human contributor is represented by this label."}],"project_contribution":"The Lean4Human test workflow compared the frozen target, original induction and receipt. It exercised the project metadata field, without asserting independent review.","ai_use":"Codex (GPT-6) used Lean4Human agent skills 1132eb0 to check the staged proof against its cited source and draft test revision A. No human authorship, approval or independent peer review is claimed."}
